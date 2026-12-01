@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoSkipper | Watch YouTube Without Interruptions</title>
-    <!-- Import a clean, modern font -->
+    <title>AutoSkipper | Hands-Free YouTube Viewing</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         /* Base Styles & Reset */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #1a1a1a; line-height: 1.6; }
         a { text-decoration: none; }
-        
+
         /* Reusable Components */
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
         .btn { display: inline-block; padding: 16px 32px; font-size: 18px; font-weight: 600; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.2s; border: none; }
@@ -31,11 +30,11 @@
         .hero p { font-size: 20px; color: #4a4a4a; max-width: 600px; margin: 0 auto 40px; }
         .hero-visual { margin: 50px auto 0; max-width: 800px; height: 450px; background: #e9ecef; border-radius: 16px; border: 1px solid #dee2e6; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 40px rgba(0,0,0,0.08); overflow: hidden; position: relative; }
 
-        /* Pricing Comparison Section */
-        .comparison { background: #fff; padding: 80px 0; border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea; }
+        /* Pricing Section */
+        .pricing { background: #fff; padding: 80px 0; border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea; }
         .section-title { text-align: center; font-size: 36px; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
         .cards-wrapper { display: flex; gap: 30px; justify-content: center; align-items: stretch; }
-        .card { flex: 1; max-width: 450px; background: #f8f9fa; border-radius: 16px; padding: 40px; border: 2px solid #eaeaea; text-align: center; }
+        .card { flex: 1; max-width: 400px; background: #f8f9fa; border-radius: 16px; padding: 40px; border: 2px solid #eaeaea; text-align: center; }
         .card.highlight { background: #fff; border-color: #10a37f; box-shadow: 0 20px 40px rgba(16, 163, 127, 0.15); position: relative; }
         .card-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #10a37f; color: white; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; }
         .card-title { font-size: 22px; font-weight: 600; margin-bottom: 15px; color: #4a4a4a; }
@@ -43,8 +42,6 @@
         .card-price span { font-size: 18px; color: #666; font-weight: 400; }
         .card-subtext { font-size: 16px; color: #666; font-weight: 600; }
         .card.highlight .card-title { color: #10a37f; }
-
-        .strikethrough-red { text-decoration: line-through; text-decoration-color: #d93025; text-decoration-thickness: 3px; }
 
         /* 3-Step Setup Section */
         .steps { padding: 100px 0 60px; text-align: center; }
@@ -65,15 +62,17 @@
         .faq-content { padding: 0 20px 20px; color: #4a4a4a; font-size: 16px; line-height: 1.6; }
 
         /* Footer */
-        footer { background: #1a1a1a; color: #fff; padding: 40px 0; text-align: center; font-size: 14px; color: #888; }
+        footer { background: #1a1a1a; color: #888; padding: 40px 0; text-align: center; font-size: 14px; }
         footer a { color: #fff; margin: 0 10px; transition: color 0.2s; }
         footer a:hover { color: #10a37f; }
+        .disclaimer { margin-top: 15px; font-size: 12px; color: #666; }
 
         /* Responsive Design */
         @media (max-width: 768px) {
             .hero h1 { font-size: 38px; }
             .hero-visual { height: 250px; }
             .cards-wrapper { flex-direction: column; align-items: center; }
+            .card { width: 100%; }
             .steps-grid { flex-direction: column; gap: 20px; }
         }
     </style>
@@ -83,19 +82,18 @@
     <div class="container">
         <nav>
             <div class="logo">AutoSkipper</div>
-            <a href="https://chromewebstore.google.com/detail/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" class="btn btn-primary nav-cta">Add to Chrome</a>
+            <a href="https://chromewebstore.google.com/detail/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">Add to Chrome</a>
         </nav>
     </div>
 
     <!-- HERO SECTION -->
     <header class="hero container">
-        <h1>Watch YouTube Without<br><span class="text-highlight">the Interruptions.</span></h1>
-        <p>AutoSkipper is a lightweight Chrome extension that automatically clears interruptions and bypasses "Continue watching?" prompts within a few seconds.</p>
-        
-        <a href="https://chromewebstore.google.com/detail/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" class="btn btn-primary">Add to Chrome - Free Trial</a>
-        <!-- Added Trust Badge below the CTA -->
-        <span class="trust-badge">✅ 100% Safe: Automates your experience without triggering ad-blocker warnings.</span>
-        
+        <h1>Watch YouTube<br><span class="text-highlight">Hands-Free.</span></h1>
+        <p>AutoSkipper is a lightweight Chrome extension that automatically clicks Skip buttons, clears survey prompts, and dismisses "Continue watching?" dialogs for you.</p>
+
+        <a href="https://chromewebstore.google.com/detail/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Add to Chrome - Free Trial</a>
+        <span class="trust-badge">✅ 7-day free trial — no credit card required upfront.</span>
+
         <div class="hero-visual">
             <video autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="autoskipper-demo.mp4" type="video/mp4">
@@ -103,38 +101,31 @@
         </div>
     </header>
 
-    <!-- COMPARISON SECTION -->
-    <section class="comparison">
+    <!-- PRICING SECTION -->
+    <section class="pricing">
         <div class="container">
-            <h2 class="section-title">Why pay Google $192 a year?</h2>
-            
-            <div class="cards-wrapper">
-                <!-- Card 1: The Anchor -->
-                <div class="card">
-                    <div class="card-title">YouTube Premium</div>
-                    <div class="card-price"><span class="strikethrough-red">$15.99</span><span> /mo</span></div>
-                    <p class="card-subtext">Roughly $192 every year.</p>
-                </div>
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
 
-                <!-- Card 2: AutoSkipper Monthly -->
+            <div class="cards-wrapper">
+                <!-- Card 1: AutoSkipper Monthly -->
                 <div class="card">
                     <div class="card-title">AutoSkipper Monthly</div>
                     <div class="card-price">$4.00<span> /mo</span></div>
-                    <p class="card-subtext" style="white-space: nowrap;">Billed monthly. 7-day free trial.</p>
+                    <p class="card-subtext">Billed monthly. Cancel anytime.</p>
                 </div>
 
-                <!-- Card 3: AutoSkipper Yearly -->
+                <!-- Card 2: AutoSkipper Yearly -->
                 <div class="card highlight">
                     <div class="card-badge">Save 25%</div>
                     <div class="card-title">AutoSkipper Yearly</div>
                     <div class="card-price">$3.00<span> /mo</span></div>
-                    <p class="card-subtext" style="white-space: nowrap;">Billed as $36 yearly. 7-day free trial.</p>
+                    <p class="card-subtext">Billed as $36 yearly. Cancel anytime.</p>
                 </div>
             </div>
-            
+
             <p style="text-align: center; margin-top: 30px; font-size: 14px; color: #666; line-height: 1.6;">
-                ☕ <strong>Less than a coffee:</strong> Reclaim hours of your time for less than the cost of a cup of good coffee every month.<br>
-                🚀 <strong style="font-style: italic;">Early Adopter Pricing:</strong> <span style="font-style: italic;">Rates are locked in for our first 1,000 active subscribers.</span>
+                Every plan starts with a full <strong>7-day free trial</strong> — no credit card needed to try it out.<br>
+                <em>Early Adopter Pricing: Rates are locked in for our first 1,000 active subscribers.</em>
             </p>
         </div>
     </section>
@@ -142,24 +133,24 @@
     <!-- 3-STEP SETUP -->
     <section class="steps container">
         <h2 class="section-title">Seamless Setup</h2>
-        
+
         <div class="steps-grid">
             <div class="step">
                 <div class="step-num">1</div>
                 <h3>Add to Chrome</h3>
-                <p>Click the install button to add AutoSkipper to your browser in under three seconds. No large downloads or technical configuration required.</p>
+                <p>Install AutoSkipper from the Chrome Web Store in seconds. No account creation or complex configuration required.</p>
             </div>
-            
+
             <div class="step">
                 <div class="step-num">2</div>
-                <h3>Start Free Trial</h3>
-                <p>Click the puzzle piece icon in your toolbar to activate your risk-free 7-day trial. No credit card required upfront.</p>
+                <h3>Start Your Free Trial</h3>
+                <p>Open the extension from your Chrome toolbar to activate your 7-day free trial with no credit card required upfront.</p>
             </div>
-            
+
             <div class="step">
                 <div class="step-num">3</div>
-                <h3>Undetectable & Safe</h3>
-                <p>Unlike traditional network blockers that put your account at risk, AutoSkipper acts as an intelligent automation assistant. It clears interruptions natively, ensuring your account remains 100% compliant and penalty-free.</p>
+                <h3>Enjoy Hands-Free Viewing</h3>
+                <p>AutoSkipper runs quietly in the background on YouTube, automatically clicking Skip controls, survey prompts, and idle playback dialogs as they appear.</p>
             </div>
         </div>
     </section>
@@ -168,25 +159,25 @@
     <section class="faq">
         <div class="container faq-container">
             <h2 class="section-title">Frequently Asked Questions</h2>
-            
+
             <details class="faq-item">
-                <summary>Will YouTube block my video player for using this?</summary>
+                <summary>How does AutoSkipper work?</summary>
                 <div class="faq-content">
-                    Absolutely not. YouTube actively penalizes traditional network blockers because they block network requests and prevent media from loading entirely. AutoSkipper is an automation tool, not a network blocker. It seamlessly interacts with the standard video player environment, making it fully compliant and undetectable by anti-adblock scripts.
+                    AutoSkipper monitors the standard YouTube player interface and automatically clicks visible Skip buttons, survey prompts, and "Continue watching?" dialogs on your behalf so you do not have to reach for your mouse.
                 </div>
             </details>
 
             <details class="faq-item">
-                <summary>How is AutoSkipper different from traditional network blockers?</summary>
+                <summary>How does the 7-day free trial work?</summary>
                 <div class="faq-content">
-                    Standard blockers forcefully stop video files from communicating with the server, which immediately flags your account and triggers warning popups. AutoSkipper uses a completely different, proprietary automation approach to clear interruptions instantly without breaking the platform's rules.
+                    Click the extension icon after installing to start your 7-day trial with no credit card required. If you decide to continue after the trial ends, you can subscribe securely via Stripe on either a monthly or yearly plan and cancel anytime.
                 </div>
             </details>
 
             <details class="faq-item">
                 <summary>Will this slow down my browser?</summary>
                 <div class="faq-content">
-                    Not at all. AutoSkipper is an incredibly lightweight extension that sits completely dormant until an interruption appears on your screen. It uses virtually zero system resources and will never slow down your daily browsing.
+                    No. AutoSkipper only runs on YouTube pages and stays idle until a skip button or playback prompt appears. It uses minimal system resources and will not slow down your browsing.
                 </div>
             </details>
         </div>
@@ -197,10 +188,10 @@
         <div class="container">
             <p>&copy; 2026 AutoSkipper.app. All rights reserved.</p>
             <div style="margin-top: 15px;">
-                <!-- Replace with your actual Privacy Policy link when ready -->
-                <a href="https://docs.google.com/document/d/1MR9blCiNYnj28h3xMMT42lKzeHr91RfZva66Kd8tiyU/edit?usp=sharing">Privacy Policy</a> | 
+                <a href="https://docs.google.com/document/d/1MR9blCiNYnj28h3xMMT42lKzeHr91RfZva66Kd8tiyU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Privacy Policy</a> |
                 <a href="mailto:support@autoskipper.app">Contact</a>
             </div>
+            <p class="disclaimer">AutoSkipper is an independent tool and is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC.</p>
         </div>
     </footer>
 
