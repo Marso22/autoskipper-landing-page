@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Stop YouTube "Video Paused. Continue Watching?" in Chrome</title>
+  <meta name="description" content="Tired of YouTube pausing your music, study playlists, or background videos? Learn why the 'Continue watching?' popup appears and how to dismiss it automatically in Chrome." />
+  <link rel="canonical" href="https://autoskipper.app/stop-continue-watching.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does YouTube say 'Video paused. Continue watching?'",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YouTube triggers an inactivity timer when a tab has no mouse or keyboard input for roughly 30 to 60 minutes. It pauses playback to conserve bandwidth and prevent idle devices from streaming indefinitely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn off the 'Continue watching?' prompt in YouTube settings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. YouTube does not currently offer a built-in setting on desktop Chrome to disable the idle pause prompt. Using a lightweight playback assistant extension like AutoSkipper is the simplest way to dismiss it automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AutoSkipper work in background tabs and second monitors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AutoSkipper monitors the YouTube player interface and automatically clicks the 'Yes' confirmation dialog so playlists, podcasts, and study music keep playing hands-free."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #5b5ce6;
+      --accent-hover: #4849d4;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    main {
+      max-width: 740px;
+      margin: 24px auto 64px;
+      padding: 40px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    p, li { color: var(--muted); font-size: 1.02rem; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .cta-box {
+      margin: 32px 0;
+      padding: 24px;
+      background: #f5f5ff;
+      border: 1px solid #d8d9ff;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .cta-box h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+    .cta-box p { margin: 0 0 18px; }
+    .trial-note {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #059669;
+      font-weight: 500;
+    }
+    footer {
+      max-width: 740px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">AutoSkipper</a>
+    <a class="btn" href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">Add to Chrome</a>
+  </header>
+
+  <main>
+    <h1>How to Stop YouTube "Video Paused. Continue Watching?" in Chrome</h1>
+    <p>
+      If you listen to music playlists, podcasts, or study streams on a second monitor—or watch YouTube while cooking or working out—you have probably had playback cut out with the popup: <strong>"Video paused. Continue watching?"</strong>
+    </p>
+    <p>
+      Because YouTube does not provide an official toggle in desktop settings to disable this prompt, keeping long sessions running hands-free requires automating that confirmation click.
+    </p>
+
+    <h2>Why Does YouTube Keep Pausing Playback?</h2>
+    <p>
+      YouTube runs a built-in inactivity check in desktop browsers. When there is no mouse movement, scroll, or keyboard input inside the YouTube tab for roughly 30 to 60 minutes, the player assumes you walked away and pauses the stream to save bandwidth.
+    </p>
+    <p>
+      While helpful if you accidentally left a laptop running overnight, it becomes frustrating whenever you intentionally want uninterrupted background audio or hands-free video.
+    </p>
+
+    <h2>The Fastest Fix: Automate the Prompt in Chrome</h2>
+    <p>
+      Instead of walking back to your desk every half hour to click <strong>Yes</strong>, you can install a lightweight playback assistant extension that detects the dialog and confirms it automatically.
+    </p>
+    <ol>
+      <li>Open the <a href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">AutoSkipper Chrome Web Store page</a> and click <strong>Add to Chrome</strong>.</li>
+      <li>Open or refresh your YouTube tab.</li>
+      <li>Start your playlist, podcast, or livestream as usual—AutoSkipper runs quietly in the background and handles both <em>"Continue watching?"</em> prompts and native <strong>Skip</strong> buttons automatically.</li>
+    </ol>
+
+    <div class="cta-box">
+      <h3>Keep YouTube Playing Hands-Free</h3>
+      <p>AutoSkipper automatically clicks Skip buttons, clears survey prompts, and dismisses "Continue watching?" dialogs in Chrome.</p>
+      <a class="btn" href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">Add to Chrome — Free Trial</a>
+      <span class="trial-note">7-day free trial — no credit card required upfront.</span>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Can I disable "Continue watching?" without an extension?</h3>
+    <p>
+      Not permanently on desktop Chrome. YouTube does not include a preference to turn off the idle check, so manually clicking the tab periodically or using a browser extension are the only reliable options.
+    </p>
+
+    <h3>Does AutoSkipper slow down Chrome or YouTube?</h3>
+    <p>
+      No. AutoSkipper is a lightweight extension that only activates on YouTube pages and watches for native interface buttons, keeping CPU and memory usage minimal.
+    </p>
+
+    <h3>Does it work on a second monitor?</h3>
+    <p>
+      Yes. You can keep working, gaming, or studying on your primary screen while YouTube plays uninterrupted on your second monitor.
+    </p>
+  </main>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">Chrome Web Store</a>
+  </footer>
+</body>
+</html>
