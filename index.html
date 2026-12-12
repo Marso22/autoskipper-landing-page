@@ -221,11 +221,24 @@
                 <a href="/auto-click-skip-chrome.html">Auto-Click Skip Guide</a> |
                 <a href="/hands-free-youtube-setup.html">Hands-Free Setup</a> |
                 <a href="https://docs.google.com/document/d/1MR9blCiNYnj28h3xMMT42lKzeHr91RfZva66Kd8tiyU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Privacy Policy</a> |
-                <a href="mailto:support@autoskipper.app">support@autoskipper.app</a>
+                <a href="#" id="copy-email" style="cursor: pointer;" title="Click to copy support email">support@autoskipper.app</a>
             </div>
             <p class="disclaimer">AutoSkipper is an independent tool and is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC.</p>
         </div>
     </footer>
 
+    <script>
+    document.getElementById('copy-email').addEventListener('click', function (e) {
+        e.preventDefault();
+        const email = 'support@autoskipper.app';
+        const link = this;
+        navigator.clipboard.writeText(email).then(function () {
+            link.textContent = 'Copied! ' + email;
+            setTimeout(function () { link.textContent = email; }, 2500);
+        }).catch(function () {
+            prompt('Copy support email:', email);
+        });
+    });
+    </script>
+
 </body>
-</html>
