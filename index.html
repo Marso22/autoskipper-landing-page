@@ -1,244 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="QMHFymtvTA5ncixmdKJI1T_osfGmogX59Qzraiz9BoA" />
-    <title>AutoSkipper – Hands-Free YouTube Skip &amp; Continue Watching</title>
-    <meta name="description" content="Automatically click Skip buttons, clear survey prompts, and dismiss 'Video paused. Continue watching?' dialogs on YouTube in Chrome. Try free for 7 days." />
-    <link rel="canonical" href="https://autoskipper.app/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Stop YouTube "Video Paused. Continue Watching?" in Chrome</title>
+  <meta name="description" content="Tired of YouTube pausing your music, study playlists, or background videos? Learn why the 'Continue watching?' pop-up appears and how to dismiss it automatically in Chrome." />
+  <link rel="canonical" href="https://autoskipper.app/stop-continue-watching.html" />
 
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://autoskipper.app/" />
-    <meta property="og:title" content="AutoSkipper – Watch YouTube Hands-Free" />
-    <meta property="og:description" content="Lightweight Chrome extension that automatically clicks Skip buttons, clears survey prompts, and dismisses 'Continue watching?' dialogs." />
-
-    <!-- Structured Data for Google -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "AutoSkipper - Playback Assistant for YouTube",
-      "applicationCategory": "BrowserApplication",
-      "operatingSystem": "Chrome",
-      "url": "https://autoskipper.app/",
-      "downloadUrl": "https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "7-day free trial, no credit card required upfront"
-      }
-    }
-    </script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        /* Base Styles & Reset */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #1a1a1a; line-height: 1.6; }
-        a { text-decoration: none; }
-
-        /* Reusable Components */
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        .btn { display: inline-block; padding: 16px 32px; font-size: 18px; font-weight: 600; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.2s; border: none; }
-        .btn-primary { background: #635bff; color: #fff; box-shadow: 0 4px 14px 0 rgba(99, 91, 255, 0.39); }
-        .btn-primary:hover { background: #4b45c6; transform: translateY(-1px); }
-        .text-highlight { color: #635bff; }
-        .trust-badge { display: block; margin-top: 15px; font-size: 14px; color: #10a37f; font-weight: 600; }
-
-        /* Navigation */
-        nav { padding: 25px 0; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 24px; font-weight: 800; color: #1a1a1a; letter-spacing: -0.5px; }
-        .nav-cta { padding: 10px 20px; font-size: 15px; }
-
-        /* Hero Section */
-        .hero { text-align: center; padding: 80px 0 60px; }
-        .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1.5px; transition: color 0.3s; }
-        .hero p { font-size: 20px; color: #4a4a4a; max-width: 600px; margin: 0 auto 40px; }
-        .hero-visual { margin: 50px auto 0; max-width: 800px; height: 450px; background: #e9ecef; border-radius: 16px; border: 1px solid #dee2e6; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 40px rgba(0,0,0,0.08); overflow: hidden; position: relative; }
-
-        /* Pricing Section */
-        .pricing { background: #fff; padding: 80px 0; border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea; }
-        .section-title { text-align: center; font-size: 36px; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
-        .cards-wrapper { display: flex; gap: 30px; justify-content: center; align-items: stretch; }
-        .card { flex: 1; max-width: 400px; background: #f8f9fa; border-radius: 16px; padding: 40px; border: 2px solid #eaeaea; text-align: center; }
-        .card.highlight { background: #fff; border-color: #10a37f; box-shadow: 0 20px 40px rgba(16, 163, 127, 0.15); position: relative; }
-        .card-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #10a37f; color: white; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; }
-        .card-title { font-size: 22px; font-weight: 600; margin-bottom: 15px; color: #4a4a4a; }
-        .card-price { font-size: 48px; font-weight: 800; margin-bottom: 10px; color: #1a1a1a; }
-        .card-price span { font-size: 18px; color: #666; font-weight: 400; }
-        .card-subtext { font-size: 16px; color: #666; font-weight: 600; }
-        .card.highlight .card-title { color: #10a37f; }
-
-        /* 3-Step Setup Section */
-        .steps { padding: 100px 0 60px; text-align: center; }
-        .steps-grid { display: flex; gap: 40px; justify-content: space-between; margin-top: 60px; }
-        .step { flex: 1; text-align: left; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eaeaea; }
-        .step-num { display: inline-block; width: 40px; height: 40px; background: #ebf5ff; color: #635bff; border-radius: 50%; text-align: center; line-height: 40px; font-size: 20px; font-weight: 800; margin-bottom: 20px; }
-        .step h3 { font-size: 20px; margin-bottom: 10px; color: #1a1a1a; }
-        .step p { color: #666; font-size: 15px; }
-
-        /* FAQ Section */
-        .faq { padding: 60px 0 100px; background: #f8f9fa; }
-        .faq-container { max-width: 800px; margin: 0 auto; text-align: left; }
-        .faq-item { background: #fff; border: 1px solid #eaeaea; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
-        .faq-item summary { font-weight: 600; font-size: 18px; padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; color: #1a1a1a; }
-        .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item summary:after { content: '+'; font-size: 24px; color: #635bff; font-weight: 400; transition: transform 0.2s ease; }
-        .faq-item[open] summary:after { transform: rotate(45deg); }
-        .faq-content { padding: 0 20px 20px; color: #4a4a4a; font-size: 16px; line-height: 1.6; }
-
-        /* Footer */
-        footer { background: #1a1a1a; color: #888; padding: 40px 0; text-align: center; font-size: 14px; }
-        footer a { color: #fff; margin: 0 10px; transition: color 0.2s; }
-        footer a:hover { color: #10a37f; }
-        .disclaimer { margin-top: 15px; font-size: 12px; color: #666; }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 38px; }
-            .hero-visual { height: 250px; }
-            .cards-wrapper { flex-direction: column; align-items: center; }
-            .card { width: 100%; }
-            .steps-grid { flex-direction: column; gap: 20px; }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does YouTube say 'Video paused. Continue watching?'",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YouTube triggers an inactivity timer when a tab has no mouse or keyboard activity for about 30 to 60 minutes. It pauses playback to save bandwidth and keep idle devices from streaming nonstop."
         }
-    </style>
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn off the 'Continue watching?' prompt in YouTube settings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. YouTube doesn't have a built-in setting on desktop Chrome to turn off the idle pause prompt. Using a lightweight playback assistant extension like AutoSkipper is the easiest way to dismiss it automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AutoSkipper work in background tabs and on a second monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AutoSkipper watches the YouTube player interface and automatically clicks the 'Yes' button so playlists, podcasts, and study music keep playing hands-free."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #5b5ce6;
+      --accent-hover: #4849d4;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    main {
+      max-width: 740px;
+      margin: 24px auto 64px;
+      padding: 40px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    p, li { color: var(--muted); font-size: 1.02rem; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .cta-box {
+      margin: 32px 0;
+      padding: 24px;
+      background: #f5f5ff;
+      border: 1px solid #d8d9ff;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .cta-box h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+    .cta-box p { margin: 0 0 18px; }
+    .trial-note {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #059669;
+      font-weight: 500;
+    }
+    footer {
+      max-width: 740px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 10px; }
+  </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="/">AutoSkipper</a>
+    <a class="btn" href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">Add to Chrome</a>
+  </header>
 
-    <div class="container">
-        <nav>
-            <div class="logo">AutoSkipper</div>
-            <a href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">Add to Chrome</a>
-        </nav>
+  <main>
+    <h1>How to Stop YouTube "Video Paused. Continue Watching?" in Chrome</h1>
+    <p>
+      If you keep music playlists, podcasts, or study streams running on a second monitor — or watch YouTube while cooking, cleaning, or working out — you've probably had playback cut out with the pop-up: <strong>"Video paused. Continue watching?"</strong>
+    </p>
+    <p>
+      Because YouTube doesn't offer a built-in setting on desktop Chrome to turn this prompt off, the easiest way to keep long sessions playing hands-free is to automate that confirmation click.
+    </p>
+
+    <h2>Why Does YouTube Keep Pausing Playback?</h2>
+    <p>
+      YouTube runs a built-in inactivity timer in desktop browsers. When there's no mouse movement, scrolling, or keyboard input in your YouTube tab for about 30 to 60 minutes, the player assumes you stepped away and pauses the stream to save bandwidth.
+    </p>
+    <p>
+      That's handy if you accidentally left a laptop running overnight, but it gets old fast when you actually want nonstop background audio or hands-free video.
+    </p>
+
+    <h2>The Fastest Fix: Automate the Prompt in Chrome</h2>
+    <p>
+      Instead of walking back to your desk every 30 minutes to click <strong>Yes</strong>, install a lightweight playback assistant that spots the pop-up and confirms it for you automatically.
+    </p>
+    <ol>
+      <li>Open the <a href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">AutoSkipper Chrome Web Store page</a> and click <strong>Add to Chrome</strong>.</li>
+      <li>Open or refresh your YouTube tab.</li>
+      <li>Start your playlist, podcast, or livestream as usual — AutoSkipper runs quietly in the background and handles both <em>"Continue watching?"</em> pop-ups and native <strong>Skip</strong> buttons automatically.</li>
+    </ol>
+
+    <div class="cta-box">
+      <h3>Keep YouTube Playing Hands-Free</h3>
+      <p>AutoSkipper automatically clicks Skip buttons, clears survey pop-ups, and dismisses "Continue watching?" prompts in Chrome — without triggering ad-blocker warnings.</p>
+      <a class="btn" href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">Add to Chrome — Free 7-Day Trial</a>
+      <span class="trial-note">Try free for 7 days — no credit card required.</span>
     </div>
 
-    <!-- HERO SECTION -->
-    <header class="hero container">
-        <h1>Watch YouTube<br><span class="text-highlight">Hands-Free.</span></h1>
-        <p>AutoSkipper is a lightweight Chrome extension that automatically clicks Skip buttons, clears survey prompts, and dismisses "Continue watching?" dialogs for you.</p>
+    <h2>Frequently Asked Questions</h2>
 
-        <a href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Add to Chrome - Free Trial</a>
-        <span class="trust-badge">✅ 7-day free trial — no credit card required upfront.</span>
+    <h3>Can I disable "Continue watching?" without an extension?</h3>
+    <p>
+      Not permanently on desktop Chrome. YouTube doesn't include a setting to turn off the idle timer, so clicking the tab manually or using a Chrome extension are the only reliable workarounds.
+    </p>
 
-        <div class="hero-visual">
-            <video autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;">
-                <source src="autoskipper-demo.mp4" type="video/mp4">
-            </video>
-        </div>
-    </header>
+    <h3>Does AutoSkipper slow down Chrome or YouTube?</h3>
+    <p>
+      No. AutoSkipper only runs on YouTube pages and stays idle until a native player button or pop-up appears, keeping CPU and memory usage minimal.
+    </p>
 
-    <!-- PRICING SECTION -->
-    <section class="pricing">
-        <div class="container">
-            <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <h3>Does it work on a second monitor?</h3>
+    <p>
+      Yes. You can work, game, or study on your main screen while YouTube plays uninterrupted on your second monitor.
+    </p>
+  </main>
 
-            <div class="cards-wrapper">
-                <!-- Card 1: AutoSkipper Monthly -->
-                <div class="card">
-                    <div class="card-title">AutoSkipper Monthly</div>
-                    <div class="card-price">$4.00<span> /mo</span></div>
-                    <p class="card-subtext">Billed monthly. Cancel anytime.</p>
-                </div>
+  <footer>
+    <a href="/">Home</a>
+    <a href="/auto-click-skip-chrome.html">Auto-Click Skip Guide</a>
+    <a href="/hands-free-youtube-setup.html">Hands-Free Setup</a>
+    <a href="https://chromewebstore.google.com/detail/autoskipper-playback-assi/ifhpfbfhoeejcehdipmlfnbbbombejlh" target="_blank" rel="noopener">Chrome Web Store</a>
+    <a href="#" id="copy-email" style="cursor: pointer; white-space: nowrap;" title="Click to copy support email">support@autoskipper.app</a>
+  </footer>
 
-                <!-- Card 2: AutoSkipper Yearly -->
-                <div class="card highlight">
-                    <div class="card-badge">Save 25%</div>
-                    <div class="card-title">AutoSkipper Yearly</div>
-                    <div class="card-price">$3.00<span> /mo</span></div>
-                    <p class="card-subtext">Billed as $36 yearly. Cancel anytime.</p>
-                </div>
-            </div>
-
-            <p style="text-align: center; margin-top: 30px; font-size: 14px; color: #666; line-height: 1.6;">
-                Every plan starts with a full <strong>7-day free trial</strong> — no credit card needed to try it out.<br>
-                <em>Early Adopter Pricing: Rates are locked in for our first 1,000 active subscribers.</em>
-            </p>
-        </div>
-    </section>
-
-    <!-- 3-STEP SETUP -->
-    <section class="steps container">
-        <h2 class="section-title">Seamless Setup</h2>
-
-        <div class="steps-grid">
-            <div class="step">
-                <div class="step-num">1</div>
-                <h3>Add to Chrome</h3>
-                <p>Install AutoSkipper from the Chrome Web Store in seconds. No account creation or complex configuration required.</p>
-            </div>
-
-            <div class="step">
-                <div class="step-num">2</div>
-                <h3>Start Your Free Trial</h3>
-                <p>Open the extension from your Chrome toolbar to activate your 7-day free trial with no credit card required upfront.</p>
-            </div>
-
-            <div class="step">
-                <div class="step-num">3</div>
-                <h3>Enjoy Hands-Free Viewing</h3>
-                <p>AutoSkipper runs quietly in the background on YouTube, automatically clicking Skip controls, survey prompts, and idle playback dialogs as they appear.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ SECTION -->
-    <section class="faq">
-        <div class="container faq-container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-
-            <details class="faq-item">
-                <summary>How does AutoSkipper work?</summary>
-                <div class="faq-content">
-                    AutoSkipper monitors the standard YouTube player interface and automatically clicks visible Skip buttons, survey prompts, and "Continue watching?" dialogs on your behalf so you do not have to reach for your mouse.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>How does the 7-day free trial work?</summary>
-                <div class="faq-content">
-                    Click the extension icon after installing to start your 7-day trial with no credit card required. If you decide to continue after the trial ends, you can subscribe securely via Stripe on either a monthly or yearly plan and cancel anytime.
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>Will this slow down my browser?</summary>
-                <div class="faq-content">
-                    No. AutoSkipper only runs on YouTube pages and stays idle until a skip button or playback prompt appears. It uses minimal system resources and will not slow down your browsing.
-                </div>
-            </details>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 AutoSkipper.app. All rights reserved.</p>
-            <div style="margin-top: 15px;">
-                <a href="/stop-continue-watching.html">Continue Watching Guide</a> |
-                <a href="/auto-click-skip-chrome.html">Auto-Click Skip Guide</a> |
-                <a href="/hands-free-youtube-setup.html">Hands-Free Setup</a> |
-                <a href="https://docs.google.com/document/d/1MR9blCiNYnj28h3xMMT42lKzeHr91RfZva66Kd8tiyU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Privacy Policy</a> |
-                <a href="#" id="copy-email" style="cursor: pointer;" title="Click to copy support email">support@autoskipper.app</a>
-            </div>
-            <p class="disclaimer">AutoSkipper is an independent tool and is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC.</p>
-        </div>
-    </footer>
-
-    <script>
-    document.getElementById('copy-email').addEventListener('click', function (e) {
-        e.preventDefault();
-        const email = 'support@autoskipper.app';
-        const link = this;
-        navigator.clipboard.writeText(email).then(function () {
-            link.textContent = 'Copied! ' + email;
-            setTimeout(function () { link.textContent = email; }, 2500);
-        }).catch(function () {
-            prompt('Copy support email:', email);
-        });
+  <script>
+  document.getElementById('copy-email').addEventListener('click', function (e) {
+    e.preventDefault();
+    const email = 'support@autoskipper.app';
+    const link = this;
+    navigator.clipboard.writeText(email).then(function () {
+      link.textContent = '✓ Email copied!';
+      setTimeout(function () { link.textContent = email; }, 2500);
+    }).catch(function () {
+      prompt('Copy support email:', email);
     });
-    </script>
-
+  });
+  </script>
 </body>
+</html>
